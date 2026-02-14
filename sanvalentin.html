@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- IMPORTANTE PARA MOVIL -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Ti 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+/* ======================
+   CONFIG GENERAL
+====================== */
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+    font-family:'Poppins', sans-serif;
+
+    background:linear-gradient(-45deg,#6a4c93,#8e7dbe,#b8a1e3,#d6c6ff);
+    background-size:400% 400%;
+    animation:fondoFlow 18s ease infinite;
+}
+
+@keyframes fondoFlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* LUCES DIFUSAS */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:70vw;
+    height:70vw;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.5;
+}
+
+body::before{
+    background:#ffb3ff;
+    animation:luz1 12s infinite alternate ease-in-out;
+}
+
+body::after{
+    background:#caa6ff;
+    animation:luz2 15s infinite alternate ease-in-out;
+}
+
+@keyframes luz1{
+    from{ transform:translate(-20%, -10%);}
+    to{ transform:translate(40%, 20%);}
+}
+
+@keyframes luz2{
+    from{ transform:translate(50%, 40%);}
+    to{ transform:translate(-30%, -20%);}
+}
+
+/* ======================
+   TARJETA RESPONSIVE
+====================== */
+
+.tarjeta{
+    position:relative;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(20px);
+    padding:30px 22px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+
+    width:100%;
+    max-width:420px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    animation:entrada 1.8s ease;
+}
+
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* ======================
+   TITULO
+====================== */
+
+h1{
+    font-family:'Dancing Script', cursive;
+    font-size:2.2rem;
+    margin:0;
+    animation:latido 2s infinite;
+}
+
+@keyframes latido{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+/* ======================
+   GIF POLAR
+====================== */
+
+.gif-polar{
+    margin:15px 0;
+    animation:flotarPolar 4s ease-in-out infinite;
+}
+
+.gif-polar img{
+    width:130px;
+    max-width:60%;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+@keyframes flotarPolar{
+    0%,100%{ transform:translateY(0);}
+    50%{ transform:translateY(-10px);}
+}
+
+/* ======================
+   CORAZON
+====================== */
+
+.corazon-central{
+    font-size:48px;
+    margin-top:5px;
+    animation:latido 1.6s infinite,
+              brillo 3s infinite alternate;
+}
+
+@keyframes brillo{
+    from{ text-shadow:0 0 10px #fff; }
+    to{
+        text-shadow:
+            0 0 25px #f0c3ff,
+            0 0 60px #c77dff;
+    }
+}
+
+/* ======================
+   MENSAJE (MEJOR PARA MOVIL)
+====================== */
+
+.mensaje{
+    margin-top:18px;
+    font-size:0.95rem;
+    line-height:1.6;
+    opacity:0;
+    transform:translateY(20px);
+
+    animation:
+        mensajeEntrada 3s ease forwards 1.2s,
+        flotarTexto 6s ease-in-out infinite 4s;
+}
+
+@keyframes mensajeEntrada{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes flotarTexto{
+    0%,100%{ transform:translateY(0);}
+    50%{ transform:translateY(-6px);}
+}
+
+/* ======================
+   PARTICULAS
+====================== */
+
+.particula{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    opacity:.6;
+    animation:subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{opacity:.7;}
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+.p1{left:10%; animation-duration:12s;}
+.p2{left:25%; animation-duration:9s;}
+.p3{left:40%; animation-duration:14s;}
+.p4{left:65%; animation-duration:11s;}
+.p5{left:85%; animation-duration:13s;}
+
+</style>
+</head>
+
+<body>
+
+<div class="tarjeta">
+
+    <h1>Feliz San Valentín </h1>
+
+    <div class="gif-polar">
+        <img src="https://i.pinimg.com/originals/05/3a/d1/053ad1fffaf20824236cce97b441cdfd.gif">
+    </div>
+
+    <div class="corazon-central">💜</div>
+
+    <p class="mensaje">
+        El día de hoy no podré darte un lindo regalo,<br>
+        pero quiero recordarte que siempre serás mi San Valentín<br>
+        y mi niña 💜<br><br>
+        Gracias por existir en mi vida.<br>
+        Te amooo ✨<br><br>
+        pinguizebra :3
+    </p>
+
+</div>
+
+<div class="particula p1"></div>
+<div class="particula p2"></div>
+<div class="particula p3"></div>
+<div class="particula p4"></div>
+<div class="particula p5"></div>
+
+</body>
+</html>
